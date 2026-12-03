@@ -1,6 +1,5 @@
-FROM python:3.4-alpine
+FROM node:24-alpine
 ADD . /code
 WORKDIR /code
 EXPOSE 5000
-RUN pip install -r requirements.txt
-CMD ["python", "app.py"]
+CMD ["node", "server.js"]

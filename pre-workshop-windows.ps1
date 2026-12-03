@@ -1,7 +1,7 @@
 docker pull alpine
 docker pull nginx
 docker pull dockersamples/static-site
-docker pull python:3.4-alpine
+docker pull node:24-alpine
 docker pull redis:alpine
 docker pull mono
 docker pull jetbrains/teamcity-server

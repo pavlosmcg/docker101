@@ -1,7 +1,5 @@
 #!/bin/bash
+set -e
 
-cd tools
-mono nuget/nuget.exe install NUnit
-mono nuget/nuget.exe install NUnit.Runners
-cd ..
-mono /build/tools/NUnit.ConsoleRunner.*/tools/nunit3-console.exe  /build/Assembler.Tests/bin/Debug/Assembler.Tests.dll
+mono /build/tools/nuget/nuget.exe install NUnit.Runners -Version 2.6.3 -Source /build/local-packages -OutputDirectory /build/tools -NonInteractive
+mono /build/tools/NUnit.Runners.2.6.3/tools/nunit-console.exe /build/Assembler.Tests/bin/Debug/Assembler.Tests.dll -nologo

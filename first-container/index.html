@@ -1,6 +1,10 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <style type="text/css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat pic of the day</title>
+    <style>
       body {
         background: black;
         color: white;
@@ -20,7 +24,14 @@
   <body>
     <div class="container">
       <h4>Cat pic of the day</h4>
-      <img src="{{url}}" />
+      <img id="cat" alt="Cat of the day" />
     </div>
+    <script>
+      fetch('/api/cat')
+        .then((res) => res.json())
+        .then((data) => {
+          document.getElementById('cat').src = data.url;
+        });
+    </script>
   </body>
 </html>
